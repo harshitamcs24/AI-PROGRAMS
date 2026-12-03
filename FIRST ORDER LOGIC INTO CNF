@@ -1,0 +1,30 @@
+
+from sympy import symbols
+from sympy.logic.boolalg import (
+    Implies, Equivalent, And, Or, Not,
+    to_cnf
+)
+
+# Define propositions
+P, Q, R = symbols('P Q R')
+
+# First Order Logic example (propositional part)
+expression = Implies(P, And(Q, R))
+
+print("Original Expression:")
+print(expression)
+
+# Step 1: Eliminate implication
+step1 = expression.replace(
+    lambda x: isinstance(x, Implies),
+    lambda x: Or(Not(x.args[0]), x.args[1])
+)
+
+print("\nAfter eliminating implication:")
+print(step1)
+
+# Step 2: Convert to CNF
+cnf_expression = to_cnf(step1, simplify=True)
+
+print("\nCNF Expression:")
+print(cnf_expression)
